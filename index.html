@@ -1,0 +1,1077 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Bài 9 — Thuốc dạng mềm, bán rắn và thuốc có nguồn gốc từ dược liệu: Hoạt động Post-test</title>
+    <style>
+      :root {
+        --bg: #e9f2ee;
+        --panel: #ffffff;
+        --panel-soft: #f2f8f6;
+        --ink: #1d2a28;
+        --muted: #54666f;
+        --line: #c3d4ce;
+        --teal: #14655a;
+        --teal-deep: #0e463c;
+        --teal-soft: #5a9a8b;
+        --red: #b03a2e;
+        --red-dark: #8f2d24;
+        --amber: #d9a441;
+        --ok: #1c7a44;
+        --ok-bg: #e2f1e7;
+        --bad: #b03a2e;
+        --bad-bg: #fae7e4;
+        --sel: #fdf3e3;
+        --sel-line: #d99a26;
+        --shadow: 0 2px 10px rgba(14, 70, 60, 0.10);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #131e1b;
+          --panel: #1f2f2b;
+          --panel-soft: #273a35;
+          --ink: #ecf2f0;
+          --muted: #a7bac5;
+          --line: #3d5a52;
+          --teal: #8fb0c7;
+          --teal-deep: #16242f;
+          --teal-soft: #7e97a7;
+          --red: #e88a7d;
+          --red-dark: #e88a7d;
+          --amber: #d09a7e;
+          --ok: #7fd6a4;
+          --ok-bg: #1d3d2c;
+          --bad: #f0a196;
+          --bad-bg: #472723;
+          --sel: #4a3d1d;
+          --sel-line: #d99a26;
+          --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+        background:
+          radial-gradient(ellipse 90% 340px at 15% -60px, rgba(90, 154, 139, 0.35), transparent 70%),
+          radial-gradient(ellipse 70% 300px at 90% -40px, rgba(20, 101, 90, 0.22), transparent 70%),
+          var(--bg);
+        color: var(--ink);
+        line-height: 1.55;
+      }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 0 14px 40px; }
+
+      /* ---------- Header ---------- */
+      header.hero {
+        background: linear-gradient(160deg, #14655a 0%, #0e463c 70%, #0a332c 100%);
+        color: #f2f6f8;
+        margin: 0 -14px;
+        padding: 22px 18px 18px;
+        overflow: hidden;
+        position: relative;
+      }
+      header.hero .scene { display: block; width: 100%; height: auto; max-height: 150px; margin-bottom: 10px; }
+      header.hero h1 {
+        font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size: clamp(1.35rem, 5.2vw, 1.9rem);
+        line-height: 1.25;
+        margin: 0 0 6px;
+        font-weight: 700;
+      }
+      header.hero p.lead { margin: 0; color: #cfdde6; font-size: 0.98rem; max-width: 620px; }
+      header.hero p.meta { margin: 8px 0 0; color: #9fc4b8; font-size: 0.85rem; }
+
+      /* ---------- Sections ---------- */
+      section.act {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+        padding: 20px 18px 22px;
+        margin-top: 22px;
+      }
+      section.act > h2 {
+        font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size: 1.28rem;
+        margin: 0 0 4px;
+        color: var(--teal);
+      }
+      @media (prefers-color-scheme: dark) { section.act > h2 { color: #a9c6da; } }
+      .meta { color: var(--muted); font-size: 0.88rem; margin: 0 0 12px; }
+      .de-bai {
+        background: var(--panel-soft);
+        border-left: 4px solid var(--teal-soft);
+        border-radius: 0 8px 8px 0;
+        padding: 10px 14px;
+        margin: 0 0 16px;
+        font-size: 0.97rem;
+      }
+      .de-bai strong { color: var(--teal); }
+      @media (prefers-color-scheme: dark) { .de-bai strong { color: #a9c6da; } }
+      h3.part-title { font-size: 1.05rem; margin: 20px 0 8px; color: var(--ink); }
+      h3.part-title:first-of-type { margin-top: 4px; }
+
+      /* ---------- Buttons ---------- */
+      .btn {
+        appearance: none;
+        border: 1px solid var(--teal);
+        background: var(--teal);
+        color: #fff;
+        font: inherit;
+        font-weight: 600;
+        border-radius: 9px;
+        padding: 10px 20px;
+        min-height: 44px;
+        cursor: pointer;
+      }
+      .btn:active { transform: translateY(1px); }
+      .btn.ghost { background: transparent; color: var(--teal); }
+      @media (prefers-color-scheme: dark) { .btn.ghost { color: #a9c6da; border-color: #a9c6da; } }
+      .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+
+      .feedback {
+        display: none;
+        margin-top: 14px;
+        padding: 12px 14px;
+        border-radius: 9px;
+        background: var(--panel-soft);
+        border: 1px solid var(--line);
+        font-size: 0.95rem;
+      }
+      .feedback.show { display: block; }
+      .feedback .score { font-weight: 700; font-size: 1.02rem; }
+      .hint-box { display: block; margin-top: 14px; padding: 12px 14px; border-radius: 9px; background: var(--panel-soft); border: 1.5px solid var(--teal); font-size: 0.95rem; }
+      .hint-box[hidden] { display: none; }
+      .hint-box p { margin: 0 0 6px; }
+      .hint-box ul { margin: 0; padding-left: 20px; }
+      .hint-box li + li { margin-top: 4px; }
+      .retry-reminder { margin-top: 10px; padding: 12px 14px; border-radius: 9px; background: var(--sel); border: 1.5px solid var(--sel-line); font-weight: 700; font-size: 0.95rem; }
+      .retry-reminder p { margin: 0; }
+      .selfcheck { list-style: none; margin: 8px 0 0; padding: 0; }
+      .selfcheck li { margin: 0 0 6px; padding-left: 22px; position: relative; }
+      .selfcheck li:before { content: "\2610"; position: absolute; left: 0; }
+
+      /* ---------- HĐ4: điền khuyết ---------- */
+      .cloze p { font-size: 1.0rem; margin: 0 0 14px; }
+      .blank-wrap { display: inline-flex; align-items: baseline; gap: 4px; white-space: nowrap; }
+      .blank-num { font-weight: 700; color: var(--red-dark); font-size: 0.85em; }
+      input.blank {
+        font: inherit;
+        width: 9.5em;
+        min-height: 44px;
+        padding: 6px 8px;
+        border: 1.5px solid var(--teal-soft);
+        border-radius: 7px;
+        background: var(--panel);
+        color: var(--ink);
+        text-align: center;
+      }
+      input.blank:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
+      input.blank.right { border-color: var(--ok); background: var(--ok-bg); }
+      input.blank.wrong { border-color: var(--bad); background: var(--bad-bg); }
+      .answer-note { display: none; font-size: 0.85em; color: var(--bad); font-weight: 600; }
+      .answer-note.show { display: inline; }
+
+      /* ---------- HĐ5: nối cột ---------- */
+      .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      @media (max-width: 620px) { .match-grid { grid-template-columns: 1fr; } }
+      .col-head { font-weight: 700; font-size: 0.9rem; color: var(--muted); margin: 0 0 8px; letter-spacing: 0.02em; }
+      .chip {
+        display: flex; align-items: flex-start; gap: 8px;
+        width: 100%;
+        text-align: left;
+        font: inherit;
+        font-size: 0.94rem;
+        line-height: 1.4;
+        background: var(--panel);
+        color: var(--ink);
+        border: 1.5px solid var(--line);
+        border-radius: 9px;
+        padding: 10px 12px;
+        min-height: 44px;
+        margin: 0 0 8px;
+        cursor: pointer;
+      }
+      .chip .tag {
+        flex: 0 0 auto;
+        font-weight: 700;
+        background: var(--panel-soft);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 0 7px;
+        line-height: 1.5;
+        font-size: 0.85em;
+      }
+      .chip.selected { background: var(--sel); border-color: var(--sel-line); }
+      .chip.matched { background: var(--ok-bg); border-color: var(--ok); cursor: default; opacity: 0.92; }
+      .chip.matched .tag { background: var(--ok); color: #fff; border-color: var(--ok); }
+      .chip.flash-wrong { border-color: var(--bad); background: var(--bad-bg); }
+      .chip.wrong-mark, .dcard.wrong-mark { border-color: var(--bad); background: var(--bad-bg); }
+      .chip.paired { border-color: var(--sel-line); background: var(--sel); }
+      .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+      .chip[draggable="true"] { cursor: grab; }
+      .match-msg { min-height: 1.4em; font-size: 0.93rem; margin: 6px 0 0; }
+      .match-msg.warn { color: var(--bad); font-weight: 600; }
+      .match-msg.good { color: var(--ok); font-weight: 600; }
+
+      /* ---------- HĐ5 Phần A: kéo–thả thẻ phân loại ---------- */
+      .card-bank { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 14px; }
+      .card-bank .dcard { margin: 0; }
+      .bins { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      @media (max-width: 620px) { .bins { grid-template-columns: 1fr; } }
+      .bin {
+        border: 2px dashed var(--line);
+        border-radius: 10px;
+        padding: 10px 12px;
+        min-height: 110px;
+        background: var(--panel-soft);
+      }
+      .bin.drag-over { border-color: var(--sel-line); background: var(--sel); }
+      .bin-head { font-weight: 700; margin: 0 0 8px; color: var(--teal); text-align: center; }
+      @media (prefers-color-scheme: dark) { .bin-head { color: #a9c6da; } }
+      .bin-body { display: flex; flex-direction: column; gap: 8px; min-height: 44px; }
+      .bin-body .dcard { margin: 0; }
+      .chip .match-to { display: block; flex-basis: 100%; font-weight: 700; color: var(--ok); font-size: 0.85em; }
+
+      /* ---------- HĐ6: tự luận ---------- */
+      .case {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 14px 16px;
+        margin: 0 0 18px;
+        background: var(--panel);
+      }
+      .case h3 { margin: 0 0 8px; font-size: 1.03rem; }
+      .case .stem { background: var(--panel-soft); border-radius: 8px; padding: 10px 12px; margin: 0 0 10px; font-size: 0.96rem; }
+      .case .ask { margin: 0 0 10px; font-size: 0.96rem; }
+      textarea.answer {
+        width: 100%;
+        min-height: 120px;
+        font: inherit;
+        padding: 10px 12px;
+        border: 1.5px solid var(--teal-soft);
+        border-radius: 8px;
+        background: var(--panel);
+        color: var(--ink);
+        resize: vertical;
+      }
+      textarea.answer:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
+      .model { display: none; margin-top: 14px; }
+      .model.show { display: block; }
+      .model .model-text {
+        background: var(--ok-bg);
+        border: 1px solid var(--ok);
+        border-radius: 8px;
+        padding: 12px 14px;
+        font-size: 0.95rem;
+      }
+      .model .model-text p { margin: 0; }
+      .hint { font-size: 0.9rem; color: var(--muted); margin: 12px 0 6px; }
+      .criteria { list-style: none; margin: 8px 0 0; padding: 0; }
+      .criteria li { margin: 0 0 8px; }
+      .criteria label {
+        display: flex; align-items: flex-start; gap: 10px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 10px 12px;
+        min-height: 44px;
+        cursor: pointer;
+        font-size: 0.94rem;
+        background: var(--panel);
+      }
+      .criteria input[type="checkbox"] { width: 22px; height: 22px; flex: 0 0 auto; margin-top: 1px; accent-color: var(--teal); }
+      .criteria .pts { margin-left: auto; flex: 0 0 auto; font-weight: 700; color: var(--teal); }
+      @media (prefers-color-scheme: dark) { .criteria .pts { color: #a9c6da; } }
+      .case-score { font-weight: 700; margin-top: 8px; }
+      .grand-score {
+        display: none;
+        margin-top: 4px;
+        padding: 12px 14px;
+        border-radius: 9px;
+        background: var(--panel-soft);
+        border: 1px solid var(--line);
+        font-weight: 700;
+        font-size: 1.02rem;
+      }
+      .grand-score.show { display: block; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="hero">
+        <!-- Minh họa: tuýp thuốc mỡ, vỉ thuốc đạn, lá dược liệu, bát sứ men trắng, gói hoàn mật ong -->
+        <svg class="scene" viewBox="0 0 880 170" role="img" aria-label="Minh họa: tuýp thuốc mỡ, vỉ thuốc đạn, lá dược liệu, bát sứ men trắng và gói hoàn mật ong">
+          <!-- tuýp thuốc mỡ -->
+          <g>
+            <rect x="60" y="30" width="34" height="14" rx="3" fill="#a9c6da" />
+            <path d="M62 44 h30 l6 78 a6 6 0 0 1 -6 6 h-30 a6 6 0 0 1 -6 -6 z" fill="#7fb3a3" />
+            <rect x="62" y="44" width="30" height="10" fill="#5a9a8b" />
+            <text x="77" y="100" text-anchor="middle" font-size="13" fill="#ffffff" font-family="Segoe UI, sans-serif" font-weight="700">gel</text>
+          </g>
+          <!-- vỉ thuốc đạn -->
+          <g>
+            <rect x="150" y="60" width="150" height="66" rx="10" fill="#dfe7ec" opacity="0.9" />
+            <ellipse cx="180" cy="93" rx="13" ry="20" fill="#7fb3a3" />
+            <ellipse cx="225" cy="93" rx="13" ry="20" fill="#5a9a8b" />
+            <ellipse cx="270" cy="93" rx="13" ry="20" fill="#7fb3a3" />
+          </g>
+          <!-- lá dược liệu -->
+          <g>
+            <path d="M380 130 C350 100 352 60 380 30 C408 60 410 100 380 130 Z" fill="#7baf8a" />
+            <path d="M380 128 L380 40" stroke="#3e7d4e" stroke-width="2" />
+            <path d="M420 140 C400 116 404 84 428 68 C446 88 444 120 420 140 Z" fill="#8cc79b" />
+            <path d="M340 140 C360 116 356 84 332 68 C314 88 316 120 340 140 Z" fill="#5a9a8b" />
+          </g>
+          <!-- bát sứ men trắng -->
+          <g>
+            <path d="M500 96 h120 l-14 34 a8 8 0 0 1 -8 6 h-76 a8 8 0 0 1 -8 -6 z" fill="#ffffff" />
+            <path d="M500 96 h120 l-4 10 h-112 z" fill="#dfe7ec" />
+            <ellipse cx="560" cy="94" rx="34" ry="6" fill="#d9a441" opacity="0.7" />
+          </g>
+          <!-- gói hoàn mật ong -->
+          <g>
+            <rect x="680" y="66" width="90" height="60" rx="8" fill="#d9a441" />
+            <rect x="680" y="66" width="90" height="16" rx="8" fill="#b98a2e" />
+            <circle cx="706" cy="106" r="9" fill="#7a4a12" />
+            <circle cx="732" cy="106" r="9" fill="#7a4a12" />
+            <circle cx="758" cy="106" r="9" fill="#7a4a12" />
+          </g>
+          <!-- cối chày nhỏ -->
+          <g>
+            <path d="M800 110 h70 l-6 22 a6 6 0 0 1 -6 5 h-46 a6 6 0 0 1 -6 -5 z" fill="#a9c6da" />
+            <path d="M836 96 l18 -16" stroke="#dfe7ec" stroke-width="6" stroke-linecap="round" />
+          </g>
+        </svg>
+        <h1>Bài 9 — Thuốc dạng mềm, bán rắn và thuốc có nguồn gốc từ dược liệu: Hoạt động Post-test</h1>
+        <p class="lead">Đã qua Post-test 5 câu — giờ kiểm tra lại bằng các hình thức khác: điền số liệu, kéo–thả phân loại, nối giới hạn và viết phương án kiểm nghiệm.</p>
+        <p class="meta">Kiểm nghiệm thuốc (DK1024) · Bài 9 · Thuốc đặt · Thuốc mềm dùng trên da và niêm mạc · Thuốc có nguồn gốc từ dược liệu</p>
+      </header>
+
+      <!-- ================= HĐ4 ================= -->
+      <section class="act" id="hd4">
+        <h2>HĐ4 — Điền số liệu còn thiếu</h2>
+        <p class="meta">Kiểm nghiệm thuốc (DK1024) · Bài 9 · khoảng 10 phút</p>
+        <div class="de-bai"><strong>Đề bài:</strong> Hãy điền từ/số còn thiếu vào 8 chỗ trống trong 2 đoạn văn dưới đây. Mỗi chỗ trống chỉ có một đáp án đúng theo bài giảng.</div>
+
+        <div class="cloze">
+          <h3 class="part-title">Đoạn A — Thời gian rã của thuốc đặt</h3>
+          <p>
+            Thuốc đạn trực tràng dùng tá dược nền là chất béo rã trong vòng
+            <span class="blank-wrap"><span class="blank-num">[1]</span><input class="blank" id="b1" type="text" autocomplete="off" aria-label="Chỗ trống 1" /><span class="answer-note" data-note="1"></span></span>;
+            thuốc đạn dùng tá dược nền tan trong nước rã trong vòng
+            <span class="blank-wrap"><span class="blank-num">[2]</span><input class="blank" id="b2" type="text" autocomplete="off" aria-label="Chỗ trống 2" /><span class="answer-note" data-note="2"></span></span>;
+            thuốc trứng rã trong vòng
+            <span class="blank-wrap"><span class="blank-num">[3]</span><input class="blank" id="b3" type="text" autocomplete="off" aria-label="Chỗ trống 3" /><span class="answer-note" data-note="3"></span></span>;
+            nang đặt trực tràng, viên nén đặt âm đạo và nang đặt âm đạo rã trong vòng
+            <span class="blank-wrap"><span class="blank-num">[4]</span><input class="blank" id="b4" type="text" autocomplete="off" aria-label="Chỗ trống 4" /><span class="answer-note" data-note="4"></span></span>.
+          </p>
+
+          <h3 class="part-title">Đoạn B — Đánh giá độ đồng đều liều phân phối và giới hạn hàm ẩm của thuốc hoàn</h3>
+          <p>
+            Chế phẩm đạt yêu cầu phép thử độ đồng đều liều phân phối trong một đơn vị đóng gói nếu kết quả định lượng của 9 trong số 10 liều nằm trong khoảng
+            <span class="blank-wrap"><span class="blank-num">[5]</span><input class="blank" id="b5" type="text" autocomplete="off" aria-label="Chỗ trống 5" /><span class="answer-note" data-note="5"></span></span>
+            giá trị trung bình của 10 liều và tất cả các liều nằm trong khoảng
+            <span class="blank-wrap"><span class="blank-num">[6]</span><input class="blank" id="b6" type="text" autocomplete="off" aria-label="Chỗ trống 6" /><span class="answer-note" data-note="6"></span></span>
+            giá trị trung bình của 10 liều. Hoàn mật ong và hoàn chứa cao đặc có giới hạn hàm ẩm không quá
+            <span class="blank-wrap"><span class="blank-num">[7]</span><input class="blank" id="b7" type="text" autocomplete="off" aria-label="Chỗ trống 7" /><span class="answer-note" data-note="7"></span></span>;
+            hoàn nước và hoàn hồ có giới hạn hàm ẩm không quá
+            <span class="blank-wrap"><span class="blank-num">[8]</span><input class="blank" id="b8" type="text" autocomplete="off" aria-label="Chỗ trống 8" /><span class="answer-note" data-note="8"></span></span>.
+          </p>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn" id="hd4-check" type="button">Kiểm tra</button>
+          <button class="btn ghost" id="hd4-reset" type="button" disabled>Làm lại</button>
+        </div>
+        <div class="feedback" id="hd4-feedback" role="status"></div>
+      </section>
+
+      <!-- ================= HĐ5 ================= -->
+      <section class="act" id="hd5">
+        <h2>HĐ5 — Kéo–thả phân loại và nối giới hạn</h2>
+        <p class="meta">Kiểm nghiệm thuốc (DK1024) · Bài 9 · khoảng 10 phút</p>
+        <div class="de-bai"><strong>Đề bài:</strong> Hãy làm hai phần dưới đây. Phần A: kéo từng thẻ trong bảng dưới đây vào đúng ô (Cao thuốc, Thuốc hoàn) — có 2 thẻ không thuộc ô nào trong hai ô trên, hãy kéo vào ô “Không thuộc ô nào”. Phần B: nối mỗi giới hạn ở Cột A với đúng đối tượng ở Cột B — có 2 ý gây nhiễu ở Cột B, đều là nội dung thật trong bài giảng nhưng không phải đối tượng của giới hạn đó.</div>
+
+        <h3 class="part-title">Phần A — Kéo thả các thẻ trong bảng dưới đây vào ô phù hợp</h3>
+        <p class="hint">Bảng thẻ (10 thẻ). Mỗi thẻ chỉ đúng với một ô.</p>
+        <div class="card-bank" id="bank-a">
+          <button type="button" class="chip dcard" data-card="a1" draggable="true"><span>Cao lỏng</span></button>
+          <button type="button" class="chip dcard" data-card="a4" draggable="true"><span>Hồ hoàn</span></button>
+          <button type="button" class="chip dcard" data-card="a7" draggable="true"><span>Cao khô</span></button>
+          <button type="button" class="chip dcard" data-card="a2" draggable="true"><span>Thủy hoàn</span></button>
+          <button type="button" class="chip dcard" data-card="a10" draggable="true"><span>Thuốc kem</span></button>
+          <button type="button" class="chip dcard" data-card="a5" draggable="true"><span>Nhựa dầu</span></button>
+          <button type="button" class="chip dcard" data-card="a6" draggable="true"><span>Mật hoàn</span></button>
+          <button type="button" class="chip dcard" data-card="a3" draggable="true"><span>Cao đặc</span></button>
+          <button type="button" class="chip dcard" data-card="a9" draggable="true"><span>Cồn thuốc</span></button>
+          <button type="button" class="chip dcard" data-card="a8" draggable="true"><span>Lạp hoàn</span></button>
+        </div>
+        <div class="bins" id="bins-a">
+          <div class="bin" data-bin="cao">
+            <p class="bin-head">Cao thuốc</p>
+            <div class="bin-body"></div>
+          </div>
+          <div class="bin" data-bin="hoan">
+            <p class="bin-head">Thuốc hoàn</p>
+            <div class="bin-body"></div>
+          </div>
+          <div class="bin" data-bin="none">
+            <p class="bin-head">Không thuộc ô nào trong hai ô trên</p>
+            <div class="bin-body"></div>
+          </div>
+        </div>
+        <p class="match-msg" data-msg="A" role="status"></p>
+        <div class="btn-row">
+          <button class="btn" type="button" data-check="A">Kiểm tra Phần A</button>
+          <button class="btn ghost" type="button" data-reset="A" disabled>Làm lại Phần A</button>
+        </div>
+        <div class="feedback" data-feedback="A"></div>
+
+        <h3 class="part-title">Phần B — Nối giới hạn với đối tượng</h3>
+        <div class="match-grid" data-part="B">
+          <div>
+            <p class="col-head">Cột A — Giới hạn</p>
+            <div class="col-a">
+              <button type="button" class="chip" data-side="a" data-key="1" draggable="true"><span class="tag">1</span><span>Độ ẩm không quá 5%</span></button>
+              <button type="button" class="chip" data-side="a" data-key="2" draggable="true"><span class="tag">2</span><span>Kim loại nặng không quá 20 phần triệu</span></button>
+              <button type="button" class="chip" data-side="a" data-key="3" draggable="true"><span class="tag">3</span><span>10 g dược liệu trong 100 ml cồn thuốc</span></button>
+              <button type="button" class="chip" data-side="a" data-key="4" draggable="true"><span class="tag">4</span><span>20 g dược liệu trong 100 ml cồn thuốc</span></button>
+              <button type="button" class="chip" data-side="a" data-key="5" draggable="true"><span class="tag">5</span><span>Hàm ẩm không quá 15%</span></button>
+              <button type="button" class="chip" data-side="a" data-key="6" draggable="true"><span class="tag">6</span><span>Hàm ẩm không quá 9%</span></button>
+              <button type="button" class="chip" data-side="a" data-key="7" draggable="true"><span class="tag">7</span><span>Rã trong vòng 1 giờ</span></button>
+              <button type="button" class="chip" data-side="a" data-key="8" draggable="true"><span class="tag">8</span><span>Rã trong vòng 2 giờ</span></button>
+            </div>
+          </div>
+          <div>
+            <p class="col-head">Cột B — Đối tượng</p>
+            <div class="col-b">
+              <button type="button" class="chip" data-side="b" data-key="a" draggable="true"><span class="tag">a</span><span>Cao thuốc</span></button>
+              <button type="button" class="chip" data-side="b" data-key="b" draggable="true"><span class="tag">b</span><span>Cồn thuốc có hoạt tính mạnh</span></button>
+              <button type="button" class="chip" data-side="b" data-key="c" draggable="true"><span class="tag">c</span><span>Cồn thuốc khác</span></button>
+              <button type="button" class="chip" data-side="b" data-key="d" draggable="true"><span class="tag">d</span><span>Hoàn mật ong và hoàn chứa cao đặc</span></button>
+              <button type="button" class="chip" data-side="b" data-key="e" draggable="true"><span class="tag">e</span><span>Hoàn nước và hoàn hồ</span></button>
+              <button type="button" class="chip" data-side="b" data-key="f" draggable="true"><span class="tag">f</span><span>Hoàn cứng</span></button>
+              <button type="button" class="chip" data-side="b" data-key="g" draggable="true"><span class="tag">g</span><span>Hoàn hồ</span></button>
+              <button type="button" class="chip" data-side="b" data-key="h" draggable="true"><span class="tag">h</span><span>Thuốc mềm dùng trên da và niêm mạc</span></button>
+              <button type="button" class="chip" data-side="b" data-key="i" draggable="true"><span class="tag">i</span><span>Thuốc đặt</span></button>
+            </div>
+          </div>
+        </div>
+        <p class="match-msg" data-msg="B" role="status"></p>
+        <div class="btn-row">
+          <button class="btn" type="button" data-check="B">Kiểm tra Phần B</button>
+          <button class="btn ghost" type="button" data-reset="B" disabled>Làm lại Phần B</button>
+        </div>
+        <div class="feedback" data-feedback="B"></div>
+      </section>
+
+      <!-- ================= HĐ6 ================= -->
+      <section class="act" id="hd6">
+        <h2>HĐ6 — Ca kiểm nghiệm: viết phương án kiểm nghiệm lô thuốc</h2>
+        <p class="meta">Kiểm nghiệm thuốc (DK1024) · Bài 9 · khoảng 15 phút</p>
+        <div class="de-bai"><strong>Đề bài:</strong> Hãy viết phương án kiểm nghiệm của bạn (3–5 câu cho mỗi tình huống), trả lời đúng các câu hỏi (a), (b), (c) trong từng tình huống. Hai tình huống dưới đây đều là giả định, không phải lô thuốc thật.</div>
+
+        <div class="case" data-case="1">
+          <h3>Tình huống 1 — Tuýp thuốc gel định liều đa liều 30 liều</h3>
+          <p class="stem">Phòng kiểm nghiệm thử độ đồng đều liều phân phối trong một đơn vị đóng gói cho một tuýp thuốc gel định liều đa liều, tổng số lần lấy thuốc ghi trên nhãn là 30 liều. Kết quả định lượng 10 liều (tính theo % giá trị trung bình của 10 liều) là: 92%, 95%, 101%, 98%, 105%, 90%, 108%, 96%, 70%, 130%. Giá trị trung bình của 10 liều bằng 98% hàm lượng 1 liều công bố trên nhãn.</p>
+          <p class="ask">Hãy viết phương án kiểm nghiệm của bạn (3–5 câu), trả lời: (a) đánh giá 10 liều này theo 3 khoảng quy định; (b) có phải lặp lại phép thử trên 2 đơn vị đóng gói nữa hay không, vì sao; (c) kết luận cuối cùng về lô thuốc ở giai đoạn này (đạt, không đạt hay phải thử thêm) và căn cứ.</p>
+          <textarea class="answer" rows="6" placeholder="Viết phương án kiểm nghiệm của bạn tại đây…" aria-label="Phương án kiểm nghiệm tình huống 1"></textarea>
+          <div class="btn-row">
+            <button class="btn" type="button" data-model="1">Nộp phương án</button>
+          </div>
+          <div class="hint-box" data-hint-box="1" hidden>
+            <p data-empty-prompt="1" hidden><strong>Hãy viết phương án kiểm nghiệm (3–5 câu) trước khi nộp.</strong></p>
+            <div data-hint-body="1">
+              <p><strong>Gợi ý ôn tập</strong></p>
+              <p>Ôn lại cách đánh giá kết quả phép thử độ đồng đều liều phân phối trong một đơn vị đóng gói và quy định lặp lại phép thử trên 2 đơn vị đóng gói nữa.</p>
+              <p><strong>Tự kiểm tra lại phương án của bạn:</strong></p>
+              <ul class="selfcheck">
+                <li>Đã đánh giá 10 liều theo 3 khoảng quy định?</li>
+                <li>Đã nêu có phải lặp lại phép thử trên 2 đơn vị đóng gói nữa hay không và vì sao?</li>
+                <li>Đã kết luận cuối cùng về lô thuốc ở giai đoạn này và căn cứ?</li>
+              </ul>
+              <div class="retry-reminder"><p>Bạn chỉ còn 1 lần làm lại. Hãy đọc kỹ lý thuyết trước khi làm lần 2 — chỉ khi làm đúng bạn mới hoàn thành nhiệm vụ Post-test của mình, vì vậy hãy tập trung làm bài.</p></div>
+            </div>
+          </div>
+
+          <div class="model" data-model-box="1">
+            <div class="model-text">
+              <p><strong>Đáp án mẫu:</strong> 8 liều nằm trong khoảng 75–125% giá trị trung bình; 2 liều (70% và 130%) nằm ngoài khoảng 75–125% nhưng trong khoảng 65–135% giá trị trung bình; giá trị trung bình bằng 98% hàm lượng ghi trên nhãn, nằm trong khoảng 85–115%. Vì có 2 liều nằm ngoài khoảng 75–125% nhưng trong khoảng 65–135% nên phải lặp lại toàn bộ quy trình thử trên với 2 đơn vị đóng gói nữa (tổng 30 liều). Chưa kết luận đạt hay không đạt ở giai đoạn này; chỉ kết luận sau khi có kết quả 30 liều: không có quá 3 liều trong tổng số 30 liều nằm ngoài khoảng 75–125% và không có liều nào nằm ngoài khoảng 65–135% giá trị trung bình của 30 liều thì đạt.</p>
+            </div>
+            <p class="hint"><strong>Gợi ý tự chấm:</strong> So sánh từng ý trong phương án của bạn với đáp án mẫu: có nêu đúng giới hạn áp dụng? có nêu đúng hướng xử lý (thử lại hay kết luận không đạt)? có kết luận chung đúng cho lô thuốc?</p>
+            <ul class="criteria">
+              <li><label><input type="checkbox" data-case-points="1" data-points="4" /><span>Đúng đánh giá từng chỉ tiêu (đạt/không đạt) và đúng giới hạn áp dụng</span><span class="pts">4 điểm</span></label></li>
+              <li><label><input type="checkbox" data-case-points="1" data-points="3" /><span>Đúng căn cứ từ bài giảng (số liệu, khoảng, bảng giới hạn) và đúng hướng xử lý (thử lại hay kết luận không đạt)</span><span class="pts">3 điểm</span></label></li>
+              <li><label><input type="checkbox" data-case-points="1" data-points="3" /><span>Kết luận chung đúng cho lô thuốc và diễn đạt rõ ràng</span><span class="pts">3 điểm</span></label></li>
+            </ul>
+            <p class="case-score" data-case-score="1">Điểm tự chấm tình huống 1: 0/10</p>
+          </div>
+        </div>
+
+        <div class="case" data-case="2">
+          <h3>Tình huống 2 — Lô hoàn mật ong và lô hoàn hồ</h3>
+          <p class="stem">Phòng kiểm nghiệm nhận hai lô thuốc hoàn: lô A là hoàn mật ong, hàm ẩm đo được là 16%; lô B là hoàn hồ, thử độ rã trong nước cất thu được thời gian rã 150 phút. Cả hai lô đều được kiểm tra độ đồng đều khối lượng: lô A uống theo số viên, khối lượng trung bình 1 viên là 3,0 g, có 1 viên chênh lệch 11% so với khối lượng trung bình; lô B uống theo số viên, khối lượng trung bình 1 viên là 3,0 g, có 1 viên chênh lệch 9% so với khối lượng trung bình.</p>
+          <p class="ask">Hãy viết phương án kiểm nghiệm của bạn (3–5 câu), trả lời: (a) đánh giá chỉ tiêu hàm ẩm của lô A và chỉ tiêu độ rã của lô B; (b) đánh giá chỉ tiêu độ đồng đều khối lượng của hai lô (dùng Bảng 3.1: khối lượng trung bình 1 viên trên 1,5 g đến 5 g, giới hạn cho phép ± 10%, không được có quá 2 viên vượt giới hạn và không được có viên nào gấp đôi giới hạn cho phép); (c) kết luận chung về từng lô (đạt hay không đạt) và ghi rõ chỉ tiêu nào chưa đạt.</p>
+          <textarea class="answer" rows="6" placeholder="Viết phương án kiểm nghiệm của bạn tại đây…" aria-label="Phương án kiểm nghiệm tình huống 2"></textarea>
+          <div class="btn-row">
+            <button class="btn" type="button" data-model="2">Nộp phương án</button>
+          </div>
+          <div class="hint-box" data-hint-box="2" hidden>
+            <p data-empty-prompt="2" hidden><strong>Hãy viết phương án kiểm nghiệm (3–5 câu) trước khi nộp.</strong></p>
+            <div data-hint-body="2">
+              <p><strong>Gợi ý ôn tập</strong></p>
+              <p>Ôn lại giới hạn hàm ẩm của thuốc hoàn, thời gian rã của hoàn hồ và giới hạn độ đồng đều khối lượng theo khối lượng trung bình 1 viên.</p>
+              <p><strong>Tự kiểm tra lại phương án của bạn:</strong></p>
+              <ul class="selfcheck">
+                <li>Đã đánh giá chỉ tiêu hàm ẩm của lô A và chỉ tiêu độ rã của lô B?</li>
+                <li>Đã đánh giá chỉ tiêu độ đồng đều khối lượng của hai lô theo bảng giới hạn?</li>
+                <li>Đã kết luận chung về từng lô và ghi rõ chỉ tiêu nào chưa đạt?</li>
+              </ul>
+              <div class="retry-reminder"><p>Bạn chỉ còn 1 lần làm lại. Hãy đọc kỹ lý thuyết trước khi làm lần 2 — chỉ khi làm đúng bạn mới hoàn thành nhiệm vụ Post-test của mình, vì vậy hãy tập trung làm bài.</p></div>
+            </div>
+          </div>
+
+          <div class="model" data-model-box="2">
+            <div class="model-text">
+              <p><strong>Đáp án mẫu:</strong> (a) Lô A không đạt chỉ tiêu hàm ẩm: hoàn mật ong và hoàn chứa cao đặc có giới hạn hàm ẩm không quá 15%, hàm ẩm 16% đã vượt giới hạn. Lô B không đạt chỉ tiêu độ rã: hoàn hồ rã trong vòng 2 giờ (120 phút), thời gian rã 150 phút đã vượt giới hạn. (b) Cả hai lô đều đạt chỉ tiêu độ đồng đều khối lượng: khối lượng trung bình 1 viên 3,0 g thuộc nhóm trên 1,5 g đến 5 g, giới hạn cho phép ± 10%; lô A có 1 viên chênh lệch 11% (vượt giới hạn nhưng không quá 2 viên và không gấp đôi giới hạn) nên đạt; lô B có 1 viên chênh lệch 9% (trong giới hạn) nên đạt. (c) Kết luận chung: lô A không đạt (do hàm ẩm); lô B không đạt (do độ rã) — dù cả hai lô đều đạt chỉ tiêu độ đồng đều khối lượng.</p>
+            </div>
+            <p class="hint"><strong>Gợi ý tự chấm:</strong> So sánh từng ý trong phương án của bạn với đáp án mẫu: có nêu đúng giới hạn áp dụng? có nêu đúng hướng xử lý (thử lại hay kết luận không đạt)? có kết luận chung đúng cho lô thuốc?</p>
+            <ul class="criteria">
+              <li><label><input type="checkbox" data-case-points="2" data-points="4" /><span>Đúng đánh giá từng chỉ tiêu (đạt/không đạt) và đúng giới hạn áp dụng</span><span class="pts">4 điểm</span></label></li>
+              <li><label><input type="checkbox" data-case-points="2" data-points="3" /><span>Đúng căn cứ từ bài giảng (số liệu, khoảng, bảng giới hạn) và đúng hướng xử lý (thử lại hay kết luận không đạt)</span><span class="pts">3 điểm</span></label></li>
+              <li><label><input type="checkbox" data-case-points="2" data-points="3" /><span>Kết luận chung đúng cho lô thuốc và diễn đạt rõ ràng</span><span class="pts">3 điểm</span></label></li>
+            </ul>
+            <p class="case-score" data-case-score="2">Điểm tự chấm tình huống 2: 0/10</p>
+          </div>
+        </div>
+
+        <div class="grand-score" id="hd6-total" role="status"></div>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+
+        /* ============ Gợi ý ôn tập sau lần chấm đầu (không hiện đáp án mẫu) ============ */
+        var REMINDER_PT = "Bạn chỉ còn 1 lần làm lại. Hãy đọc kỹ lý thuyết trước khi làm lần 2 — chỉ khi làm đúng bạn mới hoàn thành nhiệm vụ Post-test của mình, vì vậy hãy tập trung làm bài.";
+        function hintBoxHTML_PT(hints) {
+          if (!hints || !hints.length) return "";
+          var items = hints.map(function (h) { return "<li>" + h + "</li>"; }).join("");
+          return '<div class="hint-box"><p><strong>Gợi ý ôn tập</strong></p><ul>' + items + "</ul></div>";
+        }
+        function reminderHTML_PT() {
+          return '<div class="retry-reminder"><p>' + REMINDER_PT + "</p></div>";
+        }
+        var HINTS_HD4 = {
+          1: "Ôn lại thời gian rã của thuốc đạn trực tràng dùng tá dược nền là chất béo.",
+          2: "Ôn lại thời gian rã của thuốc đạn trực tràng dùng tá dược nền tan trong nước.",
+          3: "Ôn lại thời gian rã của thuốc trứng.",
+          4: "Ôn lại thời gian rã của nang đặt trực tràng, viên nén đặt âm đạo và nang đặt âm đạo.",
+          5: "Ôn lại khoảng đánh giá của phép thử độ đồng đều liều phân phối: 9 trong số 10 liều.",
+          6: "Ôn lại khoảng đánh giá của phép thử độ đồng đều liều phân phối: tất cả các liều.",
+          7: "Ôn lại giới hạn hàm ẩm của hoàn mật ong và hoàn chứa cao đặc.",
+          8: "Ôn lại giới hạn hàm ẩm của hoàn nước và hoàn hồ."
+        };
+        var HINTS_A = {
+          a1: "Ôn lại phân loại cao thuốc theo thể chất: cao lỏng.",
+          a2: "Ôn lại phân loại thuốc hoàn theo tá dược dính: thủy hoàn.",
+          a3: "Ôn lại phân loại cao thuốc theo thể chất: cao đặc.",
+          a4: "Ôn lại phân loại thuốc hoàn theo tá dược dính: hồ hoàn.",
+          a5: "Ôn lại phân loại cao thuốc theo thể chất: nhựa dầu.",
+          a6: "Ôn lại phân loại thuốc hoàn theo tá dược dính: mật hoàn.",
+          a7: "Ôn lại phân loại cao thuốc theo thể chất: cao khô.",
+          a8: "Ôn lại phân loại thuốc hoàn theo tá dược dính: lạp hoàn.",
+          a9: "Ôn lại định nghĩa cồn thuốc: chế phẩm lỏng điều chế bằng cách chiết dược liệu với ethanol.",
+          a10: "Ôn lại phân loại thuốc mềm dùng trên da và niêm mạc: thuốc kem."
+        };
+        var HINTS_B = {
+          1: "Ôn lại giới hạn độ ẩm của cao thuốc.",
+          2: "Ôn lại giới hạn kim loại nặng của cao thuốc.",
+          3: "Ôn lại tỷ lệ dược liệu trong cồn thuốc có hoạt tính mạnh.",
+          4: "Ôn lại tỷ lệ dược liệu trong cồn thuốc khác.",
+          5: "Ôn lại giới hạn hàm ẩm của hoàn mật ong và hoàn chứa cao đặc.",
+          6: "Ôn lại giới hạn hàm ẩm của hoàn nước và hoàn hồ.",
+          7: "Ôn lại thời gian rã của hoàn cứng.",
+          8: "Ôn lại thời gian rã của hoàn hồ."
+        };
+
+        /* ============ HĐ4: điền khuyết ============ */
+        var ANSWERS = {
+          1: { show: "30 phút", accept: ["30 phút", "30phút"] },
+          2: { show: "60 phút", accept: ["60 phút", "60phút"] },
+          3: { show: "60 phút", accept: ["60 phút", "60phút"] },
+          4: { show: "30 phút", accept: ["30 phút", "30phút"] },
+          5: { show: "75% đến 125%", accept: ["75% đến 125%", "75%-125%", "75% - 125%"] },
+          6: { show: "65% đến 135%", accept: ["65% đến 135%", "65%-135%", "65% - 135%"] },
+          7: { show: "15%", accept: ["15%"] },
+          8: { show: "9%", accept: ["9%"] }
+        };
+        function norm(s) {
+          return (s || "")
+            .toLowerCase()
+            .replace(/[–—]/g, "-")
+            .replace(/\s+/g, "");
+        }
+        var hd4State = { attempts: 0, retryUsed: false, done: false };
+        var hd4Feedback = document.getElementById("hd4-feedback");
+        var hd4Tip = "Đúng 8/8. Nhớ theo cặp: thuốc đạn nền béo 30 phút – nền tan trong nước 60 phút; thuốc trứng 60 phút – nang đặt âm đạo 30 phút; 75–125% (9 trong 10 liều) – 65–135% (tất cả các liều); hàm ẩm hoàn mật ong 15% – hoàn nước và hoàn hồ 9%.";
+        function hd4Clear() {
+          for (var n = 1; n <= 8; n++) {
+            var input = document.getElementById("b" + n);
+            input.value = "";
+            input.classList.remove("right", "wrong");
+            var note = document.querySelector('[data-note="' + n + '"]');
+            note.classList.remove("show");
+            note.textContent = "";
+          }
+          hd4Feedback.classList.remove("show");
+          hd4Feedback.innerHTML = "";
+        }
+        document.getElementById("hd4-check").addEventListener("click", function () {
+          if (hd4State.done) return;
+          hd4State.attempts++;
+          var score = 0, wrongNs = [];
+          var results = {};
+          for (var n = 1; n <= 8; n++) {
+            var input = document.getElementById("b" + n);
+            var val = norm(input.value);
+            var ok = ANSWERS[n].accept.some(function (a) { return norm(a) === val; });
+            results[n] = ok;
+            input.classList.remove("right", "wrong");
+            if (ok) { score++; input.classList.add("right"); }
+            else { input.classList.add("wrong"); wrongNs.push(n); }
+          }
+          /* Đáp án đúng chỉ hiện sau lần chấm thứ hai, hoặc khi lần 1 đã đúng hết. */
+          var showAnswers = hd4State.attempts >= 2 || score === 8;
+          for (var m = 1; m <= 8; m++) {
+            var note = document.querySelector('[data-note="' + m + '"]');
+            if (!results[m] && showAnswers) {
+              note.textContent = "→ Đáp án: " + ANSWERS[m].show;
+              note.classList.add("show");
+            } else {
+              note.classList.remove("show");
+              note.textContent = "";
+            }
+          }
+          if (score === 8) {
+            hd4State.done = true;
+            hd4Feedback.innerHTML = '<span class="score">Hoàn thành — đúng 8/8.</span> ' + hd4Tip;
+            hd4Feedback.classList.add("show");
+            document.getElementById("hd4-check").disabled = true;
+            document.getElementById("hd4-reset").disabled = true;
+          } else if (hd4State.attempts === 1) {
+            var hints4 = wrongNs.map(function (n) { return HINTS_HD4[n]; }).filter(Boolean);
+            hd4Feedback.innerHTML = '<span class="score">Chưa đúng hết — đúng ' + score + '/8.</span> Các ô đúng đã tô xanh; các ô tô đỏ chưa đúng. Bấm “Làm lại” để điền lại từ đầu — chỉ được làm lại 1 lần.' + hintBoxHTML_PT(hints4) + reminderHTML_PT();
+            hd4Feedback.classList.add("show");
+            document.getElementById("hd4-reset").disabled = false;
+          } else {
+            hd4Feedback.innerHTML = '<span class="score">Đúng ' + score + '/8 — chưa hoàn thành.</span> Đáp án đúng của các ô chưa đúng hiện ngay sau mỗi ô. ' + hd4Tip;
+            hd4Feedback.classList.add("show");
+            document.getElementById("hd4-check").disabled = true;
+            document.getElementById("hd4-reset").disabled = true;
+          }
+        });
+        document.getElementById("hd4-reset").addEventListener("click", function () {
+          if (hd4State.done || hd4State.attempts >= 2 || hd4State.retryUsed) return;
+          if (hd4State.attempts === 1) {
+            hd4State.retryUsed = true;
+          }
+          hd4Clear();
+          document.getElementById("hd4-reset").disabled = true;
+        });
+
+        /* ============ HĐ5: mô hình chấm theo đợt ============
+           Kéo/nối thẻ vào ô/cặp nào cũng được nhận, thẻ/cặp ở lại chỗ đã
+           đặt, KHÔNG chấm đúng/sai ngay lúc thả/nối. Bấm "Kiểm tra" mới chấm
+           toàn bộ một lần. Sau lần chấm đầu được "Làm lại" ĐÚNG 1 lần
+           (mọi thẻ/cặp trở về trạng thái chưa nối). Chấm lần 2 đúng hết thì
+           "Hoàn thành"; lần 2 vẫn sai thì hiện đáp án đúng + giải thích và
+           hoạt động kết thúc ở phần đó (không làm lại từ đầu). */
+        var BIN_NAMES = { cao: "Cao thuốc", hoan: "Thuốc hoàn", none: "ô “Không thuộc ô nào”" };
+        function msgOf(part) { return document.querySelector('[data-msg="' + part + '"]'); }
+        function fbOf(part) { return document.querySelector('[data-feedback="' + part + '"]'); }
+        function setMsg(part, text, cls) {
+          var m = msgOf(part);
+          m.textContent = text;
+          m.className = "match-msg" + (cls ? " " + cls : "");
+        }
+        function checkBtn(part) { return document.querySelector('[data-check="' + part + '"]'); }
+        function resetBtn(part) { return document.querySelector('[data-reset="' + part + '"]'); }
+
+        /* ---------- Phần A: kéo–thả thẻ phân loại ---------- */
+        var CARDS_A = {
+          a1: { bin: "cao" },
+          a2: { bin: "hoan" },
+          a3: { bin: "cao" },
+          a4: { bin: "hoan" },
+          a5: { bin: "cao" },
+          a6: { bin: "hoan" },
+          a7: { bin: "cao" },
+          a8: { bin: "hoan" },
+          a9: { bin: "none", trap: "Ý gây nhiễu: cồn thuốc là chế phẩm lỏng điều chế bằng cách chiết dược liệu với ethanol, không phải cao thuốc cũng không phải thuốc hoàn." },
+          a10: { bin: "none", trap: "Ý gây nhiễu: thuốc kem là một loại thuốc mềm dùng trên da và niêm mạc, không phải cao thuốc cũng không phải thuốc hoàn." }
+        };
+        var TOTAL_A = 10;
+        var stateA = { attempts: 0, checked: false, done: false, retryUsed: false };
+        var selectedCard = null;
+        var bankA = document.getElementById("bank-a");
+
+        function cardText(cardId) {
+          var card = document.querySelector('[data-card="' + cardId + '"]');
+          return card ? card.textContent.trim().replace(/\s+/g, " ") : cardId;
+        }
+        function placedBin(cardId) {
+          var card = document.querySelector('[data-card="' + cardId + '"]');
+          if (!card) return null;
+          var bin = card.closest(".bin");
+          return bin ? bin.getAttribute("data-bin") : null;
+        }
+        /* Chỉ xếp thẻ vào ô, không chấm đúng/sai. */
+        function placeCardA(cardId, binKey) {
+          if (stateA.checked || stateA.done) return;
+          var card = document.querySelector('[data-card="' + cardId + '"]');
+          if (!card) return;
+          var body = document.querySelector('.bin[data-bin="' + binKey + '"] .bin-body');
+          body.appendChild(card);
+          card.classList.remove("selected");
+          if (selectedCard === card) selectedCard = null;
+          setMsg("A", "Đã xếp thẻ vào ô " + BIN_NAMES[binKey] + " — xếp xong cả 10 thẻ rồi bấm “Kiểm tra Phần A”.", "");
+        }
+        function returnCardA(card) {
+          if (stateA.checked || stateA.done) return;
+          bankA.appendChild(card);
+          card.classList.remove("selected");
+          if (selectedCard === card) selectedCard = null;
+        }
+
+        /* Chạm–chạm (điện thoại) + kéo–thả (máy tính) cho Phần A */
+        bankA.addEventListener("click", function (ev) {
+          var card = ev.target.closest(".dcard");
+          if (!card || stateA.checked || stateA.done) return;
+          bankA.querySelectorAll(".dcard.selected").forEach(function (c) { c.classList.remove("selected"); });
+          document.querySelectorAll("#bins-a .dcard.selected").forEach(function (c) { c.classList.remove("selected"); });
+          card.classList.add("selected");
+          selectedCard = card;
+          setMsg("A", "Đã chọn thẻ — giờ chạm ô phù hợp (Cao thuốc, Thuốc hoàn hoặc “Không thuộc ô nào”).", "");
+        });
+        document.querySelectorAll("#bins-a .bin").forEach(function (bin) {
+          bin.addEventListener("click", function (ev) {
+            var cardInBin = ev.target.closest(".dcard");
+            if (cardInBin) { returnCardA(cardInBin); return; }
+            if (selectedCard) placeCardA(selectedCard.getAttribute("data-card"), bin.getAttribute("data-bin"));
+          });
+          bin.addEventListener("dragover", function (ev) { ev.preventDefault(); bin.classList.add("drag-over"); });
+          bin.addEventListener("dragleave", function () { bin.classList.remove("drag-over"); });
+          bin.addEventListener("drop", function (ev) {
+            ev.preventDefault();
+            bin.classList.remove("drag-over");
+            var id = (ev.dataTransfer.getData("text/plain") || "");
+            if (id.indexOf("A:") === 0) placeCardA(id.slice(2), bin.getAttribute("data-bin"));
+          });
+        });
+        bankA.addEventListener("dragover", function (ev) { ev.preventDefault(); });
+        bankA.addEventListener("drop", function (ev) {
+          ev.preventDefault();
+          var id = (ev.dataTransfer.getData("text/plain") || "");
+          if (id.indexOf("A:") === 0) {
+            var card = document.querySelector('[data-card="' + id.slice(2) + '"]');
+            if (card) returnCardA(card);
+          }
+        });
+        document.querySelectorAll(".dcard").forEach(function (card) {
+          card.addEventListener("dragstart", function (ev) {
+            if (stateA.checked || stateA.done) { ev.preventDefault(); return; }
+            ev.dataTransfer.setData("text/plain", "A:" + card.getAttribute("data-card"));
+            ev.dataTransfer.effectAllowed = "move";
+          });
+        });
+
+        checkBtn("A").addEventListener("click", function () {
+          if (stateA.done || stateA.checked) return;
+          stateA.attempts++;
+          stateA.checked = true;
+          var correct = 0, wrongIds = [], unplaced = 0;
+          Object.keys(CARDS_A).forEach(function (cardId) {
+            var card = document.querySelector('[data-card="' + cardId + '"]');
+            var binKey = placedBin(cardId);
+            card.classList.remove("selected");
+            card.draggable = false;
+            if (binKey && CARDS_A[cardId].bin === binKey) {
+              correct++;
+              card.classList.add("matched");
+              card.disabled = true;
+            } else {
+              card.classList.add("wrong-mark");
+              if (!binKey) unplaced++;
+              wrongIds.push(cardId);
+            }
+          });
+          selectedCard = null;
+          checkBtn("A").disabled = true;
+          var fb = fbOf("A");
+          if (correct >= TOTAL_A) {
+            stateA.done = true;
+            setMsg("A", "", "");
+            fb.innerHTML = '<span class="score">Hoàn thành — đúng 10/10.</span> Cao thuốc phân theo thể chất (cao lỏng, cao đặc, nhựa dầu, cao khô); thuốc hoàn phân theo tá dược dính (thủy hoàn, hồ hoàn, mật hoàn, lạp hoàn); cồn thuốc là chế phẩm lỏng, thuốc kem là thuốc mềm — đều không thuộc hai ô trên.';
+            fb.classList.add("show");
+            resetBtn("A").disabled = true;
+          } else if (stateA.attempts === 1) {
+            setMsg("A", "Đúng " + correct + "/" + TOTAL_A + (unplaced ? " — còn " + unplaced + " thẻ chưa xếp." : "."), "warn");
+            var hintsA = wrongIds.map(function (id) { return HINTS_A[id]; }).filter(Boolean);
+            fb.innerHTML = '<span class="score">Chưa đúng hết — đúng ' + correct + '/' + TOTAL_A + '.</span> Các thẻ viền đỏ chưa đúng (thẻ viền xanh đã đúng và giữ nguyên). Bấm “Làm lại Phần A” để xếp lại từ đầu — mỗi phần chỉ được làm lại 1 lần.' + hintBoxHTML_PT(hintsA) + reminderHTML_PT();
+            fb.classList.add("show");
+            resetBtn("A").disabled = false;
+          } else {
+            /* Lần 2 vẫn sai: hiện đáp án đúng + giải thích. */
+            var html = '<span class="score">Đúng ' + correct + '/' + TOTAL_A + ' — chưa hoàn thành.</span> Đáp án đúng của các thẻ chưa đúng:';
+            html += "<ul>";
+            wrongIds.forEach(function (cardId) {
+              var info = CARDS_A[cardId];
+              var why = info.trap || ("Thẻ này thuộc ô " + BIN_NAMES[info.bin] + ".");
+              html += "<li>“" + cardText(cardId) + "” → ô đúng: <b>" + BIN_NAMES[info.bin] + "</b>. " + why + "</li>";
+            });
+            html += "</ul><p>Ôn lại phân loại cao thuốc theo thể chất và phân loại thuốc hoàn theo tá dược dính rồi đọc kỹ đáp án đúng ở trên để ôn lại.</p>";
+            setMsg("A", "Đúng " + correct + "/" + TOTAL_A + " — xem đáp án đúng ở dưới.", "warn");
+            fb.innerHTML = html;
+            fb.classList.add("show");
+            resetBtn("A").disabled = true;
+          }
+        });
+        resetBtn("A").addEventListener("click", function () {
+          if (stateA.done || stateA.attempts >= 2 || stateA.retryUsed) return;
+          stateA.retryUsed = true;
+          stateA.checked = false;
+          selectedCard = null;
+          document.querySelectorAll("#bank-a .dcard, #bins-a .dcard").forEach(function (card) {
+            bankA.appendChild(card);
+            card.classList.remove("matched", "selected", "wrong-mark");
+            card.draggable = true;
+            card.disabled = false;
+          });
+          setMsg("A", "", "");
+          var fb = fbOf("A");
+          fb.classList.remove("show");
+          fb.innerHTML = "";
+          checkBtn("A").disabled = false;
+          resetBtn("A").disabled = true;
+        });
+
+        /* ---------- Phần B: nối cột giới hạn – đối tượng (nhiều–một) ---------- */
+        var PARTB = {
+          pairs: { "1": "a", "2": "a", "3": "b", "4": "c", "5": "d", "6": "e", "7": "f", "8": "g" },
+          traps: {
+            h: "Ý gây nhiễu: thuốc mềm dùng trên da và niêm mạc là đối tượng của các phép thử độ đồng nhất, độ đồng đều đơn vị liều và độ đồng đều khối lượng theo Phương pháp 4, không phải đối tượng của giới hạn nào trong Cột A.",
+            i: "Ý gây nhiễu: thuốc đặt là đối tượng của phép thử độ rã của thuốc đạn và thuốc trứng và phép thử độ đồng đều hàm lượng, không phải đối tượng của giới hạn nào trong Cột A."
+          },
+          done: 0, selectedA: null
+        };
+        var GROUP_NAMES = { a: "Cao thuốc", b: "Cồn thuốc có hoạt tính mạnh", c: "Cồn thuốc khác", d: "Hoàn mật ong và hoàn chứa cao đặc", e: "Hoàn nước và hoàn hồ", f: "Hoàn cứng", g: "Hoàn hồ", h: "Thuốc mềm dùng trên da và niêm mạc", i: "Thuốc đặt" };
+        var stateB = { attempts: 0, checked: false, done: false, pairsMade: {}, retryUsed: false };
+        var gridB = document.querySelector('.match-grid[data-part="B"]');
+
+        function bTagText(bKey) { return "→ " + GROUP_NAMES[bKey]; }
+        function showPairTag(aChip, bKey) {
+          var old = aChip.querySelector(".match-to");
+          if (old) old.remove();
+          var tag = document.createElement("span");
+          tag.className = "match-to";
+          tag.textContent = bTagText(bKey);
+          aChip.appendChild(tag);
+          aChip.classList.add("paired");
+        }
+        /* Chỉ ghi nhận cặp nối, không chấm đúng/sai. */
+        function attemptPairB(aKey, bKey) {
+          if (stateB.checked || stateB.done) return;
+          var aChip = gridB.querySelector('[data-side="a"][data-key="' + aKey + '"]');
+          if (!aChip || aChip.classList.contains("matched")) return;
+          if (stateB.pairsMade[aKey] === bKey) {
+            /* Chạm lại đúng nhóm đã nối thì gỡ cặp. */
+            delete stateB.pairsMade[aKey];
+            var old = aChip.querySelector(".match-to");
+            if (old) old.remove();
+            aChip.classList.remove("paired");
+            setMsg("B", "Đã gỡ cặp của ý " + aKey + " — chạm lại đối tượng khác để nối lại.", "");
+            return;
+          }
+          stateB.pairsMade[aKey] = bKey;
+          showPairTag(aChip, bKey);
+          if (PARTB.selectedA === aChip) PARTB.selectedA = null;
+          aChip.classList.remove("selected");
+          setMsg("B", "Đã nối ý " + aKey + " với " + GROUP_NAMES[bKey] + " — nối xong cả 8 ý rồi bấm “Kiểm tra Phần B”.", "");
+        }
+
+        gridB.addEventListener("click", function (ev) {
+          var chip = ev.target.closest(".chip");
+          if (!chip || chip.classList.contains("matched") || stateB.checked || stateB.done) return;
+          if (chip.dataset.side === "a") {
+            gridB.querySelectorAll('[data-side="a"].selected').forEach(function (c) { c.classList.remove("selected"); });
+            chip.classList.add("selected");
+            PARTB.selectedA = chip;
+            setMsg("B", "Đã chọn ý " + chip.dataset.key + " ở Cột A — giờ chạm đối tượng tương ứng ở Cột B.", "");
+          } else {
+            if (PARTB.selectedA) {
+              attemptPairB(PARTB.selectedA.dataset.key, chip.dataset.key);
+            } else {
+              setMsg("B", "Hãy chạm một ý ở Cột A trước, rồi chạm ý tương ứng ở Cột B.", "warn");
+            }
+          }
+        });
+        gridB.querySelectorAll('[data-side="a"]').forEach(function (chip) {
+          chip.addEventListener("dragstart", function (ev) {
+            if (stateB.checked || stateB.done) { ev.preventDefault(); return; }
+            ev.dataTransfer.setData("text/plain", "B:" + chip.dataset.key);
+            ev.dataTransfer.effectAllowed = "link";
+          });
+        });
+        gridB.querySelectorAll('[data-side="b"]').forEach(function (chip) {
+          chip.addEventListener("dragover", function (ev) { ev.preventDefault(); });
+          chip.addEventListener("drop", function (ev) {
+            ev.preventDefault();
+            var data = (ev.dataTransfer.getData("text/plain") || "").split(":");
+            if (data.length === 2 && data[0] === "B") attemptPairB(data[1], chip.dataset.key);
+          });
+        });
+
+        checkBtn("B").addEventListener("click", function () {
+          if (stateB.done || stateB.checked) return;
+          stateB.attempts++;
+          stateB.checked = true;
+          var correct = 0, wrongKeys = [], unpicked = 0;
+          Object.keys(PARTB.pairs).forEach(function (aKey) {
+            var aChip = gridB.querySelector('[data-side="a"][data-key="' + aKey + '"]');
+            aChip.classList.remove("selected");
+            var made = stateB.pairsMade[aKey];
+            if (made && PARTB.pairs[aKey] === made) {
+              correct++;
+              aChip.classList.add("matched");
+              aChip.classList.remove("paired");
+              aChip.disabled = true;
+            } else {
+              aChip.classList.add("wrong-mark");
+              if (!made) unpicked++;
+              wrongKeys.push(aKey);
+            }
+          });
+          PARTB.selectedA = null;
+          checkBtn("B").disabled = true;
+          var fb = fbOf("B");
+          if (correct >= 8) {
+            stateB.done = true;
+            setMsg("B", "", "");
+            fb.innerHTML = '<span class="score">Hoàn thành — đúng 8/8.</span> Học theo cặp “giới hạn – đối tượng”: cao khô 5%, kim loại nặng 20 phần triệu; cồn thuốc có hoạt tính mạnh 10 g/100 ml, cồn thuốc khác 20 g/100 ml; hoàn mật ong 15%, hoàn nước và hoàn hồ 9%; hoàn cứng 1 giờ, hoàn hồ 2 giờ.';
+            fb.classList.add("show");
+            resetBtn("B").disabled = true;
+          } else if (stateB.attempts === 1) {
+            setMsg("B", "Đúng " + correct + "/8" + (unpicked ? " — còn " + unpicked + " ý chưa nối." : "."), "warn");
+            var hintsB = wrongKeys.map(function (k) { return HINTS_B[k]; }).filter(Boolean);
+            fb.innerHTML = '<span class="score">Chưa đúng hết — đúng ' + correct + '/8.</span> Các ý viền đỏ chưa đúng (ý viền xanh đã đúng và giữ nguyên). Bấm “Làm lại Phần B” để nối lại từ đầu — mỗi phần chỉ được làm lại 1 lần.' + hintBoxHTML_PT(hintsB) + reminderHTML_PT();
+            fb.classList.add("show");
+            resetBtn("B").disabled = false;
+          } else {
+            var html = '<span class="score">Đúng ' + correct + '/8 — chưa hoàn thành.</span> Đáp án đúng của các ý chưa đúng:';
+            html += "<ul>";
+            wrongKeys.forEach(function (aKey) {
+              var right = PARTB.pairs[aKey];
+              var made = stateB.pairsMade[aKey];
+              var trapNote = (made && PARTB.traps[made]) ? " " + PARTB.traps[made] : "";
+              html += "<li>Ý " + aKey + " → đối tượng đúng: <b>" + GROUP_NAMES[right] + "</b>." + trapNote + "</li>";
+            });
+            html += "</ul><p>Ôn lại giới hạn của cao thuốc, cồn thuốc và thuốc hoàn rồi đọc kỹ đáp án đúng ở trên để ôn lại.</p>";
+            setMsg("B", "Đúng " + correct + "/8 — xem đáp án đúng ở dưới.", "warn");
+            fb.innerHTML = html;
+            fb.classList.add("show");
+            resetBtn("B").disabled = true;
+          }
+        });
+        resetBtn("B").addEventListener("click", function () {
+          if (stateB.done || stateB.attempts >= 2 || stateB.retryUsed) return;
+          stateB.retryUsed = true;
+          stateB.checked = false;
+          stateB.pairsMade = {};
+          PARTB.selectedA = null;
+          gridB.querySelectorAll(".chip").forEach(function (c) {
+            c.classList.remove("matched", "selected", "wrong-mark", "paired");
+            c.disabled = false;
+            var t = c.querySelector(".match-to");
+            if (t) t.remove();
+          });
+          setMsg("B", "", "");
+          var fb = fbOf("B");
+          fb.classList.remove("show");
+          fb.innerHTML = "";
+          checkBtn("B").disabled = false;
+          resetBtn("B").disabled = true;
+        });
+
+        /* ============ HĐ6: tự luận + tự chấm ============ */
+        /* HĐ6: nộp lần 1 -> gợi ý ôn tập + tự kiểm tra (chưa hiện đáp án mẫu);
+           nộp lần 2 -> hiện đáp án mẫu để đối chiếu và tự chấm. */
+        var hd6State = { 1: { attempts: 0 }, 2: { attempts: 0 } };
+        document.querySelectorAll("[data-model]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var n = btn.getAttribute("data-model");
+            var st = hd6State[n];
+            var box = document.querySelector('[data-model-box="' + n + '"]');
+            var hintBox = document.querySelector('[data-hint-box="' + n + '"]');
+            var emptyPrompt = document.querySelector('[data-empty-prompt="' + n + '"]');
+            var hintBody = document.querySelector('[data-hint-body="' + n + '"]');
+            var ta = document.querySelector('.case[data-case="' + n + '"] textarea.answer');
+            if (st.attempts === 0) {
+              if (!ta || !ta.value.trim()) {
+                hintBox.hidden = false;
+                emptyPrompt.hidden = false;
+                hintBody.hidden = true;
+                return;
+              }
+              st.attempts = 1;
+              emptyPrompt.hidden = true;
+              hintBody.hidden = false;
+              hintBox.hidden = false;
+              btn.textContent = "Nộp lần 2 và xem đáp án mẫu";
+            } else if (st.attempts === 1) {
+              st.attempts = 2;
+              box.classList.add("show");
+              btn.textContent = "Ẩn đáp án mẫu";
+              updateHd6Total();
+            } else {
+              var open = box.classList.toggle("show");
+              btn.textContent = open ? "Ẩn đáp án mẫu" : "Xem đáp án mẫu";
+              updateHd6Total();
+            }
+          });
+        });
+        function caseScore(n) {
+          var sum = 0;
+          document.querySelectorAll('[data-case-points="' + n + '"]').forEach(function (cb) {
+            if (cb.checked) sum += parseInt(cb.getAttribute("data-points"), 10);
+          });
+          return sum;
+        }
+        function updateHd6Total() {
+          var s1 = caseScore(1), s2 = caseScore(2);
+          var el1 = document.querySelector('[data-case-score="1"]');
+          var el2 = document.querySelector('[data-case-score="2"]');
+          if (el1) el1.textContent = "Điểm tự chấm tình huống 1: " + s1 + "/10";
+          if (el2) el2.textContent = "Điểm tự chấm tình huống 2: " + s2 + "/10";
+          var total = document.getElementById("hd6-total");
+          var anyOpen = document.querySelectorAll(".model.show").length > 0;
+          if (anyOpen) {
+            total.textContent = "Tổng điểm tự chấm HĐ6: " + (s1 + s2) + "/20";
+            total.classList.add("show");
+          } else {
+            total.classList.remove("show");
+          }
+        }
+        document.querySelectorAll("[data-case-points]").forEach(function (cb) {
+          cb.addEventListener("change", updateHd6Total);
+        });
+      })();
+    </script>
+  </body>
+</html>
